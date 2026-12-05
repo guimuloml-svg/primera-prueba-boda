@@ -56,7 +56,20 @@ p{font-size:19px;line-height:1.65}
  background:var(--verde);
  color:white;
 }
+.boton-confirmar{
+    background:white;
+    color:#3D503F !important;
+    font-weight:700;
+    letter-spacing:2px;
+    padding:18px 45px;
+    border:none;
+    box-shadow:0 10px 30px rgba(0,0,0,.20);
+}
 
+.boton-confirmar:hover{
+    background:#FCFAF5;
+    color:#3D503F !important;
+}
 /* NAVEGACIÓN */
 
 .navegacion{
@@ -97,10 +110,13 @@ p{font-size:19px;line-height:1.65}
 }
 
 .portada-contenido{
- max-width:800px;
+ transform:translateY(-120px);
 }
 
-.portada h1{margin:25px 0}
+.portada h1{
+  font-size:clamp(42px,12vw,80px);
+  white-space:nowrap;
+}
 .portada p{font-size:23px}
 
 /* INTRODUCCIÓN */
@@ -327,7 +343,7 @@ footer p{font-size:13px}
 
 @media(max-width:700px){
 
- .portada{min-height:570px}
+ .portada{min-height:610px}
 
  .navegacion{
   gap:12px;
@@ -341,7 +357,7 @@ footer p{font-size:13px}
   gap:30px;
  }
 
- .historia img{height:380px}
+ .historia img{height:360px}
 
  .horarios-grid,
  .info-grid,
@@ -354,13 +370,17 @@ footer p{font-size:13px}
   padding:65px 7%;
  }
 
- .final img{height:260px}
+ .final img{height:300px}
 }
 /* AJUSTE EXCLUSIVO PARA ORDENADOR */
 @media (min-width: 768px) {
     .portada {
         min-height: 950px;
         background-position: center 60%;
+    }
+
+    .ubicacion img {
+        height: 450px;
     }
 }
 </style>
@@ -375,8 +395,9 @@ footer p{font-size:13px}
  <nav class="navegacion">
   <a href="#historia">NUESTRA HISTORIA</a>
   <a href="#dia">EL GRAN DÍA</a>
-  <a href="#lugar">LOS LUGARES</a>
+  <a href="#lugar">LUGARES</a>
   <a href="#confirmacion">ASISTENCIA</a>
+
  </nav>
 
  <div class="portada-contenido">
@@ -384,18 +405,14 @@ footer p{font-size:13px}
 
   <h1>Rosa & Guillermo</h1>
 
-  <p class="cursiva">
-   El comienzo de nuestro para siempre
-  </p>
 
-  <p class="etiqueta">
-   24 · 04 · 2027
-  </p>
+<div class="creditos-portada">
 
-  <p class="etiqueta">
-   CÓRDOBA - ESPAÑA
-  </p>
- </div>
+    <p>24 · 04 · 2027</p>
+
+    <p>Córdoba - España</p>
+
+</div>
 
 </header>
 
@@ -411,12 +428,6 @@ footer p{font-size:13px}
  </h2>
 
  <p>
-  Después de tantas aventuras, momentos compartidos
-  y sueños juntos, queremos celebrar nuestro amor
-  rodeados de las personas que más queremos.
- </p>
-
- <p>
   Nos hace muchísima ilusión compartir este día contigo.
  </p>
 
@@ -430,7 +441,7 @@ footer p{font-size:13px}
  <div class="contenedor historia-grid">
 
   <img
-   src="imagenes/historia.jpg"
+   src="imagenes/historia2.jpg"
    alt="Rosa y Guillermo">
 
   <div class="historia-texto">
@@ -438,27 +449,14 @@ footer p{font-size:13px}
    <p class="etiqueta">NUESTRA HISTORIA</p>
 
    <h2 class="cursiva">
-    Todo empezó con un encuentro...
+    En un lugar de La Mancha de cuyo nombre sí quiero acordarme...
    </h2>
 
-   <p>
-    A veces las historias más bonitas comienzan
-    de la forma más inesperada.
-   </p>
-
-   <p>
-    Lo que empezó siendo una casualidad se convirtió
-    en una historia llena de momentos inolvidables,
-    viajes, risas, aprendizajes y muchísimo amor.
-   </p>
-
-   <p>
-    Hemos compartido sueños, hemos crecido juntos
-    y hoy queremos dar un paso más.
-   </p>
-
    <p class="cursiva">
-    Porque lo mejor de nuestra historia
+     ... dos caminos se cruzaron sin saber que estaban destinados a convertirse en uno.
+    Dos mundos, dos acentos y muchos kilómetros de por medio que no lograron separarnos. <br> 
+    Córdoba, Valdepeñas, Ciudad Real, Barcelona... Lugares, momentos y personas que han formado parte de nuestra historia y que nos han visto crecer. <br> 
+    Doce años después seguimos eligiéndonos cada día, porque lo mejor de nuestra historia
     todavía está por llegar.
    </p>
 
@@ -481,11 +479,6 @@ footer p{font-size:13px}
  <p>
   El próximo 24 de abril de 2027 queremos celebrar
   uno de los días más importantes de nuestras vidas.
- </p>
-
- <p>
-  Y no imaginamos un día tan especial sin las personas
-  que forman parte de nuestra historia.
  </p>
 
  <p class="cursiva">
@@ -515,11 +508,11 @@ footer p{font-size:13px}
 
   <div class="horario">
 
-   <div class="numero">01</div>
+   <div class="numero">I</div>
 
-   <h3>11:30 h</h3>
+   <h3>La ceremonia</h3>
 
-   <p class="cursiva">La ceremonia</p>
+   <p class="cursiva">11:30 h</p>
 
    <p>
     Nuestra unión en la
@@ -530,30 +523,29 @@ footer p{font-size:13px}
 
   <div class="horario">
 
-   <div class="numero">02</div>
+   <div class="numero">II</div>
 
-   <h3>A continuación</h3>
+   <h3>El banquete</h3>
 
-   <p class="cursiva">La celebración</p>
+   <p class="cursiva">14:00 h</p>
 
    <p>
-    Nos trasladaremos a Finca El Cercado
-    para continuar celebrando juntos.
+    Más tarde, nos trasladaremos a la Finca El Cercado
+    
    </p>
 
   </div>
 
   <div class="horario">
 
-   <div class="numero">03</div>
+   <div class="numero">III</div>
 
-   <h3>¡A disfrutar!</h3>
+   <h3>La fiesta</h3>
 
-   <p class="cursiva">La fiesta</p>
+   <p class="cursiva">18:00 h</p>
 
    <p>
-    Una celebración llena de alegría,
-    música, abrazos y recuerdos inolvidables.
+    Y cómo no... la parte más importante
    </p>
 
   </div>
@@ -588,7 +580,7 @@ footer p{font-size:13px}
   <div class="ubicacion">
 
    <img
-    src="imagenes/iglesia2.jpg"
+    src="imagenes/iglesia3.jpg"
     alt="Real Iglesia Conventual de San Agustín">
 
    <p class="etiqueta">LA CEREMONIA</p>
@@ -603,7 +595,6 @@ footer p{font-size:13px}
    </p>
 
    <p>
-    24 de abril de 2027<br>
     11:30 h
    </p>
 
@@ -637,7 +628,7 @@ footer p{font-size:13px}
    </p>
 
    <p>
-    A continuación de la ceremonia
+    A continuación de la ceremonia, sobre las 14:00 h
    </p>
 
    <a
@@ -681,13 +672,7 @@ footer p{font-size:13px}
    </h3>
 
    <p>
-    Queremos que nos acompañes
-    con tu mejor look para esta
-    ocasión tan especial.
-   </p>
-
-   <p>
-    [Añadir código de vestimenta]
+    ¡Saca los trapos de gala! Nos vestimos de etiqueta, pero prohibido ponerse serios.
    </p>
 
   </div>
@@ -700,13 +685,9 @@ footer p{font-size:13px}
    </h3>
 
    <p>
-    Aquí encontrarás información
-    sobre cómo llegar a los lugares
-    de la celebración.
-   </p>
+    Tendremos servicio de autobuses desde 
+    la iglesia hasta el convite, ida y vuelta. Puedes beber tranquilo.
 
-   <p>
-    [Añadir información]
    </p>
 
   </div>
@@ -721,12 +702,9 @@ footer p{font-size:13px}
    <p>
     Si vienes de fuera, queremos
     ayudarte a encontrar el mejor
-    alojamiento en Córdoba.
+    alojamiento en Córdoba. ¡Pregúntanos!
    </p>
 
-   <p>
-    [Añadir recomendaciones]
-   </p>
 
   </div>
 
@@ -744,31 +722,31 @@ footer p{font-size:13px}
  </p>
 
  <h2 class="cursiva">
-  ¿Nos acompañas?
+  ¿Nos acompañas?<br><br>
  </h2>
 
  <p>
-  Nuestro día no estaría completo sin las personas
-  que forman parte de nuestra historia.
+  Nos encantaría saber si podrás acompañarnos
+  en este día tan especial.<br><br><br>
  </p>
 
  <p>
-  Nos encantaría saber si podrás acompañarnos
-  para celebrar juntos este día tan especial.
+  Por favor, rellena este pequeño formulario.
  </p>
 
  <a
-  class="boton"
+  class="boton boton-confirmar"
   target="_blank"
   rel="noopener"
   href="https://docs.google.com/forms/d/e/1FAIpQLSfBTdHtXv0CJwrYA1QGrUUe1qS0Kd0u_vnYxLuB5-_iOw7KJg/viewform?usp=dialog">
 
-  CONFIRMAR ASISTENCIA
+  CONFIRMA AQUÍ   →
 
  </a>
 
  <p class="cursiva" style="font-size:16px">
-  Por favor, confirma antes de [FECHA LÍMITE].
+  Por favor, confirma la asistencia <br> 
+  antes del 3 de abril de 2027.
  </p>
 
 </section>
@@ -783,7 +761,7 @@ footer p{font-size:13px}
  </p>
 
  <img
-  src="imagenes/despedida.jpg"
+  src="imagenes/despedida2.jpeg"
   alt="Rosa y Guillermo">
 
  <h2 class="cursiva">
@@ -799,11 +777,11 @@ footer p{font-size:13px}
  </p>
 
  <h2>
-  Rosa & Guillermo
+  R & G
  </h2>
 
  <p class="etiqueta">
-  24 · 04 · 2027
+
  </p>
 
 </section>
