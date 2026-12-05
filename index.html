@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#F5F2E9;color:#35382F}
+{margin:0;background:#F5F2E9;color:#35382F}
 
 :root{
  --marfil:#F5F2E9;
@@ -92,7 +92,7 @@ p{font-size:19px;line-height:1.65}
  position:relative;
  background:
  linear-gradient(#0003,#0005),
- url('imagenes/portada.jpg')
+ url('imagenes/portada5.jpeg')
  center/cover no-repeat;
 }
 
@@ -252,6 +252,50 @@ p{font-size:19px;line-height:1.65}
 
 .confirmacion .boton{color:white}
 
+
+/* CUENTA ATRÁS */
+.cuenta-atras{
+  background:var(--blanco);
+  color:var(--verde);
+  text-align:center;
+  padding:85px 20px;
+}
+.cuenta-atras h2{margin-bottom:12px}
+.cuenta-atras .contador{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin:35px auto 15px;
+}
+.cuenta-atras .contador-numero{
+  font-size:clamp(58px,10vw,100px);
+  line-height:1;
+  font-weight:300;
+  color:var(--oliva);
+}
+.cuenta-atras .contador-etiqueta{
+  font:10px Montserrat,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-top:12px;
+}
+.cuenta-atras .contador-separador{
+  font-size:50px;
+  font-weight:300;
+  color:var(--beige);
+}
+.cuenta-atras .fecha-boda{
+  font:10px Montserrat,sans-serif;
+  letter-spacing:3px;
+  margin-top:25px;
+}
+@media(max-width:700px){
+  .cuenta-atras{padding:65px 20px}
+  .cuenta-atras .contador{gap:10px}
+  .cuenta-atras .contador-separador{font-size:30px}
+}
+
 /* DESPEDIDA */
 
 .final{
@@ -312,6 +356,13 @@ footer p{font-size:13px}
 
  .final img{height:260px}
 }
+/* AJUSTE EXCLUSIVO PARA ORDENADOR */
+@media (min-width: 768px) {
+    .portada {
+        min-height: 950px;
+        background-position: center 60%;
+    }
+}
 </style>
 </head>
 
@@ -342,7 +393,7 @@ footer p{font-size:13px}
   </p>
 
   <p class="etiqueta">
-   CÓRDOBA · ESPAÑA
+   CÓRDOBA - ESPAÑA
   </p>
  </div>
 
@@ -537,7 +588,7 @@ footer p{font-size:13px}
   <div class="ubicacion">
 
    <img
-    src="imagenes/iglesia.jpg"
+    src="imagenes/iglesia2.jpg"
     alt="Real Iglesia Conventual de San Agustín">
 
    <p class="etiqueta">LA CEREMONIA</p>
@@ -572,7 +623,7 @@ footer p{font-size:13px}
   <div class="ubicacion">
 
    <img
-    src="imagenes/finca.jpg"
+    src="imagenes/finca.png"
     alt="Finca El Cercado">
 
    <p class="etiqueta">LA CELEBRACIÓN</p>
@@ -757,6 +808,50 @@ footer p{font-size:13px}
 
 </section>
 
+
+
+<!-- CUENTA ATRÁS -->
+<section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo">
+  <p class="etiqueta">CADA VEZ QUEDA MENOS</p>
+  <h2 class="cursiva" id="cuenta-atras-titulo">La cuenta atrás ha comenzado</h2>
+  <p class="cursiva">Ya falta un poquito menos para celebrar juntos nuestro gran día.</p>
+
+  <div class="contador" aria-live="polite">
+    <div>
+      <div class="contador-numero" id="dias-restantes">---</div>
+      <div class="contador-etiqueta">Días</div>
+    </div>
+  </div>
+
+  <p class="fecha-boda">24 · 04 · 2027</p>
+</section>
+
+<script>
+  function actualizarCuentaAtras() {
+    // La fecha se interpreta en la zona horaria local del navegador.
+    const fechaBoda = new Date(2027, 3, 24);
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+
+    const milisegundosRestantes = fechaBoda.getTime() - hoy.getTime();
+    const diasRestantes = Math.max(0, Math.ceil(milisegundosRestantes / 86400000));
+
+    const contador = document.getElementById("dias-restantes");
+    if (contador) {
+      contador.textContent = diasRestantes;
+    }
+
+    const titulo = document.getElementById("cuenta-atras-titulo");
+    if (titulo && milisegundosRestantes < 0) {
+      titulo.textContent = "¡Hoy comienza nuestra aventura!";
+    } else if (titulo && diasRestantes === 0) {
+      titulo.textContent = "¡Hoy es el gran día!";
+    }
+  }
+
+  actualizarCuentaAtras();
+  setInterval(actualizarCuentaAtras, 60 * 60 * 1000);
+</script>
 
 <!-- PIE DE PÁGINA -->
 
