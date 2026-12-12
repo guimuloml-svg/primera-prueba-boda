@@ -11,7 +11,11 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-{margin:0;background:#F5F2E9;color:#35382F}
+body{
+  margin:0;
+  background:#F5F2E9;
+  color:#35382F
+}
 
 :root{
  --marfil:#F5F2E9;
@@ -105,12 +109,12 @@ p{font-size:19px;line-height:1.65}
  position:relative;
  background:
  linear-gradient(#0003,#0005),
- url('imagenes/portada5.jpeg')
+ url('imagenes/portada7.jpeg')
  center/cover no-repeat;
 }
 
 .portada-contenido{
- transform:translateY(-120px);
+ transform:translateY(-220px);
 }
 
 .portada h1{
@@ -343,21 +347,46 @@ footer p{font-size:13px}
 
 @media(max-width:700px){
 
- .portada{min-height:610px}
+ .portada{
+  min-height:700px;
+
+  /* Oscurece un poco más la foto para que el texto destaque */
+  background:
+   linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.60)),
+   url('imagenes/portada7.jpeg') center/cover no-repeat;
+ }
 
  .navegacion{
   gap:12px;
   padding:0 10px;
  }
 
- .navegacion a{font-size:8px}
+ .navegacion a{
+  font-size:8px;
+ }
+
+ /* Ajustes de los textos de la portada */
+ .portada h1{
+  font-size:3rem;
+  line-height:1.1;
+ }
+
+ .portada h2{
+  font-size:2rem;
+ }
+
+ .portada p{
+  font-size:1.1rem;
+ }
 
  .historia-grid{
   grid-template-columns:1fr;
   gap:30px;
  }
 
- .historia img{height:360px}
+ .historia img{
+  height:360px;
+ }
 
  .horarios-grid,
  .info-grid,
@@ -366,11 +395,34 @@ footer p{font-size:13px}
   gap:20px;
  }
 
- .historia,.lugar,.informacion,.horarios{
+ .historia,
+ .lugar,
+ .informacion,
+ .horarios{
   padding:65px 7%;
  }
 
- .final img{height:300px}
+ .final img{
+  height:300px;
+ }
+.creditos-portada{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:40px;
+ flex-wrap:nowrap;
+
+ margin-top:-15px;
+}
+
+.creditos-portada p{
+ margin:0;
+ font-size:20px;
+}
+
+.creditos-portada p{
+ margin:0;
+}
 }
 /* AJUSTE EXCLUSIVO PARA ORDENADOR */
 @media (min-width: 768px) {
@@ -441,7 +493,7 @@ footer p{font-size:13px}
  <div class="contenedor historia-grid">
 
   <img
-   src="imagenes/historia2.jpg"
+   src="imagenes/historia4.jpeg"
    alt="Rosa y Guillermo">
 
   <div class="historia-texto">
@@ -449,12 +501,11 @@ footer p{font-size:13px}
    <p class="etiqueta">NUESTRA HISTORIA</p>
 
    <h2 class="cursiva">
-    En un lugar de La Mancha de cuyo nombre sí quiero acordarme...
+    En un lugar de La Mancha...
    </h2>
 
    <p class="cursiva">
-     ... dos caminos se cruzaron sin saber que estaban destinados a convertirse en uno.
-    Dos mundos, dos acentos y muchos kilómetros de por medio que no lograron separarnos. <br> 
+     ... de cuyo nombre sí queremos acordarnos, dos caminos se cruzaron para convertirse en uno. <br> 
     Córdoba, Valdepeñas, Ciudad Real, Barcelona... Lugares, momentos y personas que han formado parte de nuestra historia y que nos han visto crecer. <br> 
     Doce años después seguimos eligiéndonos cada día, porque lo mejor de nuestra historia
     todavía está por llegar.
@@ -512,7 +563,7 @@ footer p{font-size:13px}
 
    <h3>La ceremonia</h3>
 
-   <p class="cursiva">11:30 h</p>
+   <p class="cursiva">11:45 h</p>
 
    <p>
     Nuestra unión en la
@@ -580,7 +631,7 @@ footer p{font-size:13px}
   <div class="ubicacion">
 
    <img
-    src="imagenes/iglesia3.jpg"
+    src="imagenes/iglesia4.jpg"
     alt="Real Iglesia Conventual de San Agustín">
 
    <p class="etiqueta">LA CEREMONIA</p>
