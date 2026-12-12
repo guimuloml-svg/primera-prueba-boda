@@ -197,9 +197,21 @@ p{font-size:19px;line-height:1.65}
 .horario p{font-size:16px}
 
 .numero{
- font-size:28px;
- color:var(--beige);
- margin-bottom:15px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:15px;
+ font-size:2.2rem;
+ margin-bottom:25px;
+ color:#D9CFB9;
+}
+
+.numero::before,
+.numero::after{
+ content:"";
+ width:50px;
+ height:1px;
+ background:rgba(255,255,255,.35);
 }
 
 /* UBICACIONES */
@@ -552,7 +564,7 @@ footer p{font-size:13px}
  </h2>
 
  <p>
-  Estos son los momentos que compartiremos juntos.
+  Los momentos que compartiremos juntos.
  </p>
 
  <div class="contenedor horarios-grid">
@@ -646,7 +658,7 @@ footer p{font-size:13px}
    </p>
 
    <p>
-    11:30 h
+    11:45 h
    </p>
 
    <a
@@ -843,7 +855,6 @@ footer p{font-size:13px}
 <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo">
   <p class="etiqueta">CADA VEZ QUEDA MENOS</p>
   <h2 class="cursiva" id="cuenta-atras-titulo">La cuenta atrás ha comenzado</h2>
-  <p class="cursiva">Ya falta un poquito menos para celebrar juntos nuestro gran día.</p>
 
   <div class="contador" aria-live="polite">
     <div>
